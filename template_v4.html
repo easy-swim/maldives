@@ -326,6 +326,12 @@ section.sec{padding:54px 0 10px}
 .box2 li.con .m{color:var(--coral)}
 .quote{margin-top:16px;background:var(--mint3);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:13px 15px;font-size:13px;line-height:1.75;color:#2f544c}
 .quote b{display:block;font-size:10px;letter-spacing:1.2px;color:var(--green-d);margin-bottom:5px}
+.planbox{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.planbox .k{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--muted2);margin-bottom:7px}
+.planbox .tier{display:inline-block;font-size:10.5px;font-weight:800;background:var(--mint);color:#2c5a50;padding:4px 8px;border-radius:6px;margin:0 6px 4px 0}
+.planbox .pname{font-size:12.5px;font-weight:700;color:var(--ink)}
+.planbox .ex{display:inline-block;font-size:10.5px;font-weight:700;color:#8a4b22;background:#fbf1e6;padding:4px 8px;border-radius:6px;margin:0 0 4px 4px}
+.planbox p{font-size:12px;line-height:1.7;color:#41615a;margin:6px 0 0}
 .sh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
 .note{font-size:10.5px;color:#8fa19b;line-height:1.6;margin-top:12px}
 
@@ -448,6 +454,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
             <button class="chip" data-quick="ai">올인클루시브</button>
             <button class="chip" data-quick="unknown">아직 모르겠어요</button>
           </div>
+          <a class="btn line sm" style="margin-top:16px" href="assets/maldives-free-guide.pdf" target="_blank" rel="noopener">📄 무료 가이드 PDF 받기 (13쪽)</a>
         </div>
       </div>
       <div class="collage" aria-hidden="true">
@@ -688,6 +695,27 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
     </div>
   </section>
 
+  <!-- ================= 무료 가이드 PDF ================= -->
+  <section class="sec" id="guide">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Free PDF guide</div>
+        <h2>가입 없이 받아 가는 13쪽 무료 가이드</h2>
+        <p class="sub">사이트를 한 번에 다 못 보셔도 됩니다. 리조트를 고르는 순서만 13쪽으로 정리했어요. 포기할 것 1개 정하기 → 라군·리프 판별 → 시기·박수·예산 숫자 3개 → 조건 5줄 → 여행사 요청서 1장까지, 지금 이 사이트의 기준을 그대로 담았습니다.</p>
+      </div>
+    </div>
+    <div class="cta-block">
+      <div>
+        <h2>몰디브 리조트, 고르는 기준 10분</h2>
+        <p>98곳 공홈 예약엔진 조회값으로 만든 <b>13쪽 PDF</b>입니다. 표지부터 여행사 요청서 템플릿과 견적 4줄 체크까지 들어 있고, 마지막 장에 8곳 실측 요금표·1:1 상담 안내 링크가 있어요. 받는 데 가입도 결제도 필요 없습니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="assets/maldives-free-guide.pdf" target="_blank" rel="noopener">📄 무료 가이드 PDF 받기</a>
+        <a class="btn ghost" href="#diag">3분 진단부터 해보기</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 여행사 + CTA ================= -->
   <section class="sec" id="contact">
     <div class="sec-head">
@@ -707,6 +735,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       <div class="btns">
         <a class="btn primary" href="https://app.notion.com/p/1-1-424ad1a95078812b999cc5a134099124" target="_blank" rel="noopener">1:1 맞춤 상세 보기 ↗</a>
         <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfBbRKPUfFeXjRlNFHVqY-H5gHcgKblJUALwyOMBn5VUtnkIw/viewform" target="_blank" rel="noopener">패키지 신청 (구글폼) ↗</a>
+        <a class="btn ghost" href="assets/maldives-free-guide.pdf" target="_blank" rel="noopener">📄 무료 가이드 PDF 받기</a>
       </div>
     </div>
 
@@ -714,7 +743,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       <div class="p">
         <span class="k">무료 · 지금 이 페이지</span>
         <h3>98곳 카드 비교</h3>
-        <p>2월·7월 4박 실측 범위, 단점 한 줄, 공홈 사진 98장, 3분 진단과 여행사 요청서. 가입·결제 없이 바로.</p>
+        <p>2월·7월 4박 실측 범위, 단점 한 줄, 공홈 사진 98장, 3분 진단과 여행사 요청서. 가입·결제 없이 바로. 13쪽 무료 가이드 PDF도 있습니다.</p>
       </div>
       <div class="p">
         <span class="k">59,000원 · 8곳</span>
@@ -1094,14 +1123,25 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       extra.slice(0,2).map(function(p){ return '<li class="con"><span class="m">·</span>'+esc(p)+'</li>'; }).join('');
 
     var inSel = state.sel.indexOf(x.id)>=0;
+    var planHtml = '';
+    if (x.plan){
+      planHtml = '<div class="planbox"><div class="k">식사 플랜 · 공홈 최신</div><div>'+
+        (x.plan.tier?'<span class="tier">'+esc(x.plan.tier)+'</span>':'')+
+        (x.plan.name?'<span class="pname">'+esc(x.plan.name)+'</span>':'')+
+        (x.plan.exclusive?'<span class="ex">'+esc(x.plan.exclusive)+'</span>':'')+
+        '</div>'+(x.plan.note?'<p>'+esc(x.plan.note)+'</p>':'')+'</div>';
+    }
+    var snorkelHtml = x.snorkel
+      ? '<div class="planbox"><div class="k">입수 동선</div><p>'+esc(x.snorkel)+'</p></div>' : '';
     $('#shBody').innerHTML =
       '<h2>'+esc(x.ko)+(x.en?'<small>'+esc(x.en)+'</small>':'')+'</h2>'+
       '<div class="sh-meta">'+badges.join('')+'</div>'+
-      '<table class="px"><tbody>'+priceRows+'</tbody></table>'+ reason +
+      '<table class="px"><tbody>'+priceRows+'</tbody></table>'+ reason + planHtml +
       '<div class="cols">'+
         '<div class="box2"><div class="k">이런 점이 좋아요</div><ul>'+pros+'</ul></div>'+
         '<div class="box2"><div class="k">이건 감안하세요</div><ul>'+cons+'</ul></div>'+
       '</div>'+
+      snorkelHtml +
       '<div class="quote"><b>한 줄 정리</b>'+esc(x.line)+
         (x.gm?'<div class="small" style="margin-top:7px">구글맵 '+x.gm+(x.gmCount?' · 리뷰 '+x.gmCount+'건':'')+' 기준</div>':'')+
       '</div>'+
@@ -1126,7 +1166,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       ['2월 4박', function(x){ return x.feb?'<b>'+rng(x.feb)+'</b>':'—'; }],
       ['7월 4박', function(x){ return x.jul?'<b>'+rng(x.jul)+'</b>':'—'; }],
       ['세금', function(x){ return esc(TAX_LABEL[x.tax]); }],
-      ['식사 플랜', function(x){ return esc(x.meal||'—'); }],
+      ['식사 플랜', function(x){ return esc((x.plan&&x.plan.tier?x.plan.tier+' · ':'')+(x.meal||'—')); }],
       ['전용 풀', function(x){ return x.pool==='all'?'전 객실 풀빌라':(x.pool==='some'?'일부 전용 풀':(x.pool==='none'?'없음':'—')); }],
       ['이동', function(x){ return esc(x.transfer); }],
       ['대물투어', function(x){ return esc(x.big||'—'); }],

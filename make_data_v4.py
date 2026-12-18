@@ -95,6 +95,9 @@ def main() -> None:
     pub = {r["id"]: r for r in json.loads((BASE / "data.json").read_text(encoding="utf-8"))}
     ones = {r["id"]: r for r in json.loads((WORK / "maldives-98-one-liners.json").read_text(encoding="utf-8"))}
     assert len(full) == 98 and len(pub) == 98 and len(ones) == 98
+    # 공홈 최신 플랜 구조·입수 동선 메모(선택). id → {tier, name, exclusive, note, snorkel}
+    plan_path = BASE / "plan-notes.json"
+    plans = {int(k): v for k, v in json.loads(plan_path.read_text(encoding="utf-8")).items()} if plan_path.exists() else {}
 
     img_by_id, rank_by_id = {}, {}
     for rank, (label, rid, fname) in RANK_ID.items():
@@ -170,6 +173,18 @@ def main() -> None:
             "rank": rank_by_id.get(rid, (None, None))[0],
         }
         item["hasWater"] = bool(total("febWater") or total("julWater"))
+
+        # 플랜 구조·입수 동선(있을 때만) — 사이트 상세 모달에 표시
+        pl = plans.get(rid)
+        if pl:
+            item["plan"] = {
+                "tier": pl.get("tier") or "",
+                "name": pl.get("name") or "",
+                "exclusive": pl.get("exclusive") or "",
+                "note": pl.get("note") or "",
+            }
+            if pl.get("snorkel"):
+                item["snorkel"] = pl["snorkel"]
 
         # 구간 분류 — 4박 실측 시작가 기준
         sec = []
