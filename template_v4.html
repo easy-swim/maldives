@@ -326,6 +326,12 @@ section.sec{padding:54px 0 10px}
 .box2 li.con .m{color:var(--coral)}
 .quote{margin-top:16px;background:var(--mint3);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:13px 15px;font-size:13px;line-height:1.75;color:#2f544c}
 .quote b{display:block;font-size:10px;letter-spacing:1.2px;color:var(--green-d);margin-bottom:5px}
+.planbox{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.planbox .k{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--muted2);margin-bottom:7px}
+.planbox .tier{display:inline-block;font-size:10.5px;font-weight:800;background:var(--mint);color:#2c5a50;padding:4px 8px;border-radius:6px;margin:0 6px 4px 0}
+.planbox .pname{font-size:12.5px;font-weight:700;color:var(--ink)}
+.planbox .ex{display:inline-block;font-size:10.5px;font-weight:700;color:#8a4b22;background:#fbf1e6;padding:4px 8px;border-radius:6px;margin:0 0 4px 4px}
+.planbox p{font-size:12px;line-height:1.7;color:#41615a;margin:6px 0 0}
 .sh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
 .note{font-size:10.5px;color:#8fa19b;line-height:1.6;margin-top:12px}
 
@@ -1117,14 +1123,25 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       extra.slice(0,2).map(function(p){ return '<li class="con"><span class="m">·</span>'+esc(p)+'</li>'; }).join('');
 
     var inSel = state.sel.indexOf(x.id)>=0;
+    var planHtml = '';
+    if (x.plan){
+      planHtml = '<div class="planbox"><div class="k">식사 플랜 · 공홈 최신</div><div>'+
+        (x.plan.tier?'<span class="tier">'+esc(x.plan.tier)+'</span>':'')+
+        (x.plan.name?'<span class="pname">'+esc(x.plan.name)+'</span>':'')+
+        (x.plan.exclusive?'<span class="ex">'+esc(x.plan.exclusive)+'</span>':'')+
+        '</div>'+(x.plan.note?'<p>'+esc(x.plan.note)+'</p>':'')+'</div>';
+    }
+    var snorkelHtml = x.snorkel
+      ? '<div class="planbox"><div class="k">입수 동선</div><p>'+esc(x.snorkel)+'</p></div>' : '';
     $('#shBody').innerHTML =
       '<h2>'+esc(x.ko)+(x.en?'<small>'+esc(x.en)+'</small>':'')+'</h2>'+
       '<div class="sh-meta">'+badges.join('')+'</div>'+
-      '<table class="px"><tbody>'+priceRows+'</tbody></table>'+ reason +
+      '<table class="px"><tbody>'+priceRows+'</tbody></table>'+ reason + planHtml +
       '<div class="cols">'+
         '<div class="box2"><div class="k">이런 점이 좋아요</div><ul>'+pros+'</ul></div>'+
         '<div class="box2"><div class="k">이건 감안하세요</div><ul>'+cons+'</ul></div>'+
       '</div>'+
+      snorkelHtml +
       '<div class="quote"><b>한 줄 정리</b>'+esc(x.line)+
         (x.gm?'<div class="small" style="margin-top:7px">구글맵 '+x.gm+(x.gmCount?' · 리뷰 '+x.gmCount+'건':'')+' 기준</div>':'')+
       '</div>'+
@@ -1149,7 +1166,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
       ['2월 4박', function(x){ return x.feb?'<b>'+rng(x.feb)+'</b>':'—'; }],
       ['7월 4박', function(x){ return x.jul?'<b>'+rng(x.jul)+'</b>':'—'; }],
       ['세금', function(x){ return esc(TAX_LABEL[x.tax]); }],
-      ['식사 플랜', function(x){ return esc(x.meal||'—'); }],
+      ['식사 플랜', function(x){ return esc((x.plan&&x.plan.tier?x.plan.tier+' · ':'')+(x.meal||'—')); }],
       ['전용 풀', function(x){ return x.pool==='all'?'전 객실 풀빌라':(x.pool==='some'?'일부 전용 풀':(x.pool==='none'?'없음':'—')); }],
       ['이동', function(x){ return esc(x.transfer); }],
       ['대물투어', function(x){ return esc(x.big||'—'); }],
