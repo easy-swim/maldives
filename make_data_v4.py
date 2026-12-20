@@ -185,6 +185,14 @@ def main() -> None:
             }
             if pl.get("snorkel"):
                 item["snorkel"] = pl["snorkel"]
+            if pl.get("map"):
+                if not (BASE / pl["map"]).exists():
+                    raise SystemExit(f"[FAIL] 지도 파일 없음(id {rid}): {pl['map']}")
+                item["map"] = pl["map"]
+                if pl.get("mapPdf"):
+                    if not (BASE / pl["mapPdf"]).exists():
+                        raise SystemExit(f"[FAIL] 지도 PDF 없음(id {rid}): {pl['mapPdf']}")
+                    item["mapPdf"] = pl["mapPdf"]
 
         # 구간 분류 — 4박 실측 시작가 기준
         sec = []
