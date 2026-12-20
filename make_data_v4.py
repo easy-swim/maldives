@@ -185,14 +185,6 @@ def main() -> None:
             }
             if pl.get("snorkel"):
                 item["snorkel"] = pl["snorkel"]
-            if pl.get("map"):
-                if not (BASE / pl["map"]).exists():
-                    raise SystemExit(f"[FAIL] 지도 파일 없음(id {rid}): {pl['map']}")
-                item["map"] = pl["map"]
-                if pl.get("mapPdf"):
-                    if not (BASE / pl["mapPdf"]).exists():
-                        raise SystemExit(f"[FAIL] 지도 PDF 없음(id {rid}): {pl['mapPdf']}")
-                    item["mapPdf"] = pl["mapPdf"]
 
         # 구간 분류 — 4박 실측 시작가 기준
         sec = []
@@ -208,6 +200,11 @@ def main() -> None:
             sec.append("hot")
         item["sec"] = sec
         out.append(item)
+
+    # 공개 도감에서는 리조트 지도를 내림(2026-12-20) — 지도 필드가 다시 새지 않도록 차단
+    leaked = [x["id"] for x in out if x.get("map") or x.get("mapPdf")]
+    if leaked:
+        raise SystemExit(f"[FAIL] 지도 필드가 남아 있습니다: {leaked}")
 
     priced = [x for x in out if x["from"] is not None]
     both = [x for x in out if x["feb"] and x["jul"]]
